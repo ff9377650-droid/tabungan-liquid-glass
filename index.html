@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tabungan Liquid Glass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Mobile menu toggle -->
+  <button class="menu-toggle glass" id="menu-toggle" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="4" y1="6" x2="20" y2="6"/>
+      <line x1="4" y1="12" x2="20" y2="12"/>
+      <line x1="4" y1="18" x2="20" y2="18"/>
+    </svg>
+  </button>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ========== GLASSY SIDEBAR ========== -->
+  <aside class="sidebar glass" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-icon">💧</span>
+        <div>
+          <span class="logo-title">Tabungan</span>
+          <span class="logo-sub">Liquid Glass</span>
+        </div>
+      </div>
+      <button class="sidebar-close" id="sidebar-close" aria-label="Tutup">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </span>
+        <span class="nav-label">Dashboard</span>
+      </button>
+
+      <button class="nav-item" data-page="transactions">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </span>
+        <span class="nav-label">Transaksi</span>
+      </button>
+
+      <button class="nav-item" data-page="goals">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="6"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+        </span>
+        <span class="nav-label">Target</span>
+      </button>
+
+      <button class="nav-item" data-page="stats">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 20V10M12 20V4M6 20v-6"/>
+          </svg>
+        </span>
+        <span class="nav-label">Statistik</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-balance glass-inner">
+        <span class="sb-label">Saldo Saat Ini</span>
+        <span class="sb-amount" id="sidebar-balance">Rp 0</span>
+      </div>
+      <button class="nav-item danger" id="btn-reset">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </span>
+        <span class="nav-label">Reset Data</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <div class="app" id="app">
+    <!-- Header -->
+    <header class="header glass">
+      <div class="header-left">
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <p class="subtitle" id="page-subtitle">Ringkasan tabunganmu</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-add-quick" title="Tambah cepat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== PAGE: DASHBOARD ===== -->
+    <div class="page active" id="page-dashboard">
+      <!-- Balance Card -->
+      <section class="balance-card glass">
+        <p class="label">Total Tabungan</p>
+        <h2 class="balance" id="total-balance">Rp 0</h2>
+        <div class="balance-meta">
+          <div class="meta-item">
+            <span class="meta-label">Pemasukan</span>
+            <span class="meta-value income" id="total-income">Rp 0</span>
+          </div>
+          <div class="meta-divider"></div>
+          <div class="meta-item">
+            <span class="meta-label">Pengeluaran</span>
+            <span class="meta-value expense" id="total-expense">Rp 0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="actions">
+        <button class="action-btn glass" id="btn-add-income">
+          <span class="action-icon income">+</span>
+          <span>Tambah</span>
+        </button>
+        <button class="action-btn glass" id="btn-add-expense">
+          <span class="action-icon expense">−</span>
+          <span>Tarik</span>
+        </button>
+        <button class="action-btn glass" id="btn-add-goal">
+          <span class="action-icon goal">🎯</span>
+          <span>Target</span>
+        </button>
+      </section>
+
+      <!-- Recent Transactions Preview -->
+      <section class="section">
+        <div class="section-header">
+          <h3>Transaksi Terbaru</h3>
+          <button class="text-btn" data-goto="transactions">Lihat semua</button>
+        </div>
+        <div class="transactions-list" id="recent-list"></div>
+        <p class="empty-state" id="recent-empty">Belum ada transaksi.</p>
+      </section>
+
+      <!-- Goals Preview -->
+      <section class="section">
+        <div class="section-header">
+          <h3>Target Aktif</h3>
+          <button class="text-btn" data-goto="goals">Lihat semua</button>
+        </div>
+        <div class="goals-list" id="goals-preview"></div>
+        <p class="empty-state" id="goals-preview-empty">Belum ada target.</p>
+      </section>
+    </div>
+
+    <!-- ===== PAGE: TRANSACTIONS ===== -->
+    <div class="page" id="page-transactions">
+      <section class="actions">
+        <button class="action-btn glass" id="btn-add-income-2">
+          <span class="action-icon income">+</span>
+          <span>Tambah</span>
+        </button>
+        <button class="action-btn glass" id="btn-add-expense-2">
+          <span class="action-icon expense">−</span>
+          <span>Tarik</span>
+        </button>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h3>Semua Transaksi</h3>
+          <button class="text-btn" id="btn-clear-history">Hapus semua</button>
+        </div>
+        <div class="transactions-list" id="transactions-list"></div>
+        <p class="empty-state" id="transactions-empty">Belum ada transaksi.</p>
+      </section>
+    </div>
+
+    <!-- ===== PAGE: GOALS ===== -->
+    <div class="page" id="page-goals">
+      <section class="actions single">
+        <button class="action-btn glass full" id="btn-add-goal-2">
+          <span class="action-icon goal">🎯</span>
+          <span>Buat Target Baru</span>
+        </button>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h3>Daftar Target</h3>
+        </div>
+        <div class="goals-list" id="goals-list"></div>
+        <p class="empty-state" id="goals-empty">Belum ada target. Buat target tabunganmu!</p>
+      </section>
+    </div>
+
+    <!-- ===== PAGE: STATS ===== -->
+    <div class="page" id="page-stats">
+      <section class="stats-grid">
+        <div class="stat-card glass">
+          <span class="stat-label">Total Pemasukan</span>
+          <span class="stat-value income" id="stat-income">Rp 0</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-label">Total Pengeluaran</span>
+          <span class="stat-value expense" id="stat-expense">Rp 0</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-label">Jumlah Transaksi</span>
+          <span class="stat-value" id="stat-count">0</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-label">Target Tercapai</span>
+          <span class="stat-value" id="stat-goals">0 / 0</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h3>Ringkasan</h3>
+        </div>
+        <div class="glass info-card">
+          <p id="stats-summary">Belum ada data cukup untuk ringkasan.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal: Add Transaction -->
+  <div class="modal-overlay" id="modal-transaction">
+    <div class="modal glass">
+      <div class="modal-header">
+        <h3 id="modal-title">Tambah Tabungan</h3>
+        <button class="icon-btn close-modal">&times;</button>
+      </div>
+      <form id="form-transaction">
+        <input type="hidden" id="tx-type" value="income" />
+        <div class="form-group">
+          <label>Jumlah (Rp)</label>
+          <input type="number" id="tx-amount" placeholder="0" min="1" required inputmode="numeric" />
+        </div>
+        <div class="form-group">
+          <label>Keterangan</label>
+          <input type="text" id="tx-note" placeholder="Contoh: Gaji, Beli kopi..." maxlength="60" />
+        </div>
+        <div class="form-group">
+          <label>Tanggal</label>
+          <input type="date" id="tx-date" required />
+        </div>
+        <button type="submit" class="primary-btn" id="btn-submit-tx">Simpan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Goal -->
+  <div class="modal-overlay" id="modal-goal">
+    <div class="modal glass">
+      <div class="modal-header">
+        <h3>Buat Target Tabungan</h3>
+        <button class="icon-btn close-modal">&times;</button>
+      </div>
+      <form id="form-goal">
+        <div class="form-group">
+          <label>Nama Target</label>
+          <input type="text" id="goal-name" placeholder="Contoh: Liburan, Laptop baru..." required maxlength="40" />
+        </div>
+        <div class="form-group">
+          <label>Target Jumlah (Rp)</label>
+          <input type="number" id="goal-target" placeholder="0" min="1" required inputmode="numeric" />
+        </div>
+        <div class="form-group">
+          <label>Sudah Terkumpul (opsional)</label>
+          <input type="number" id="goal-current" placeholder="0" min="0" inputmode="numeric" />
+        </div>
+        <button type="submit" class="primary-btn">Buat Target</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm -->
+  <div class="modal-overlay" id="modal-confirm">
+    <div class="modal glass modal-sm">
+      <div class="modal-header">
+        <h3 id="confirm-title">Konfirmasi</h3>
+        <button class="icon-btn close-modal">&times;</button>
+      </div>
+      <p class="confirm-text" id="confirm-text">Apakah kamu yakin?</p>
+      <div class="confirm-actions">
+        <button class="secondary-btn close-modal">Batal</button>
+        <button class="danger-btn" id="btn-confirm">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
